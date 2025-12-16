@@ -1,137 +1,73 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>My Profile</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
-</head>
+document.addEventListener("DOMContentLoaded", function () {
 
-<body>
+    const themeBtn = document.getElementById("themeBtn");
+    const editJobBtn = document.getElementById("editJobBtn");
+    const jobTitle = document.getElementById("jobTitle");
+    const toggleSkillsBtn = document.getElementById("toggleSkillsBtn");
+    const skillsSection = document.getElementById("skillsSection");
+    const toggleHobbiesBtn = document.getElementById("toggleHobbiesBtn");
+    const hobbiesSection = document.getElementById("hobbiesSection");
+    const msgBox = document.getElementById("msgBox");
+    const counter = document.getElementById("counter");
+    const dateDisplay = document.getElementById("dateDisplay");
+    const greetingBtn = document.getElementById("greetingBtn");
+    const greetingText = document.getElementById("greetingText");
 
-<button id="themeBtn">Dark Mode</button>
+    themeBtn.addEventListener("click", function () {
+        document.body.classList.toggle("dark-mode");
+        themeBtn.textContent = document.body.classList.contains("dark-mode")
+            ? "Light Mode"
+            : "Dark Mode";
+    });
 
-<div>
-    <h2>
-        <a href="#home">Home</a> |
-        <a href="#about">About Me</a>
-    </h2>
-</div>
+    editJobBtn.addEventListener("click", function () {
+        const newTitle = prompt("Enter your job title:", jobTitle.textContent);
+        if (newTitle && newTitle.trim() !== "") {
+            jobTitle.textContent = newTitle.trim();
+        }
+    });
 
-<hr>
+    toggleSkillsBtn.addEventListener("click", function () {
+        skillsSection.style.display =
+            skillsSection.style.display === "none" ? "block" : "none";
+        toggleSkillsBtn.textContent =
+            skillsSection.style.display === "none" ? "Show Skills" : "Hide Skills";
+    });
 
-<table width="100%">
-    <tr>
+    toggleHobbiesBtn.addEventListener("click", function () {
+        hobbiesSection.style.display =
+            hobbiesSection.style.display === "none" ? "block" : "none";
+        toggleHobbiesBtn.textContent =
+            hobbiesSection.style.display === "none" ? "Show Hobbies" : "Hide Hobbies";
+    });
 
-        <td style="padding-right: 20px; vertical-align: top;">
+    msgBox.addEventListener("keyup", function () {
+        counter.textContent = 200 - msgBox.value.length;
+    });
 
-            <div id="home" style="text-align: center;">
-                <img id="profilePic"
-                     src="https://uploads.onecompiler.io/444vmm2nq/444vkbq4h/img.student.png"
-                     alt="Profile Image" width="200"><br><br>
+    window.validateForm = function () {
+        const name = document.getElementById("nameField").value.trim();
+        const email = document.getElementById("emailField").value.trim();
 
-                <h2>De Leon, Seth Manuel M.</h2>
-                <span id="jobTitle">Cloud Engineer</span><br><br>
-                <button id="editJobBtn">Edit Job Title</button>
-            </div>
+        if (!name || !email) {
+            alert("Please complete all required fields.");
+            return false;
+        }
 
-            <hr>
+        alert("Message sent successfully!");
+        return true;
+    };
 
-            <div>
-                <h3>Contact</h3>
-                <p>Email: deleonsm@students.nu-fairview.edu.ph</p>
-                <p>Phone: 09611668698</p>
-            </div>
+    dateDisplay.textContent = new Date().toDateString();
 
-            <hr>
+    greetingBtn.addEventListener("click", function () {
+        const hour = new Date().getHours();
+        greetingText.textContent =
+            hour < 12
+                ? "Good Morning!"
+                : hour < 18
+                ? "Good Afternoon!"
+                : "Good Evening!";
+    });
 
-            <button id="toggleSkillsBtn">Hide Skills</button>
-            <div id="skillsSection">
-                <h3>Skills</h3>
-                <dl>
-                    <dd>HTML</dd>
-                    <dd>CSS</dd>
-                    <dd>JavaScript</dd>
-                    <dd>Java</dd>
-                </dl>
-            </div>
-
-            <hr>
-
-            <button id="toggleHobbiesBtn">Hide Hobbies</button>
-            <div id="hobbiesSection">
-                <h3>Hobbies</h3>
-                <dl>
-                    <dd>Playing Online Games</dd>
-                    <dd>Watching K Drama</dd>
-                    <dd>Reading</dd>
-                </dl>
-            </div>
-
-        </td>
-
-        <td style="padding-left: 20px; vertical-align: top;">
-
-            <div id="about">
-                <h2>About Me</h2>
-                <span>
-                    Was born on August 19, 2005, in Quezon City, but was raised in Caloocan City up until now and is currently studying BS Information Technology at NU Fairview. Just an ordinary guy who loves to unwind with a good K-drama or anime. There’s something about the stories, the characters, and the emotions that draws me in every time. Whether it's an intense action series or a romance, I can't get enough. When I’m not watching, you can usually find me playing online games.
-                </span>
-            </div>
-
-            <hr>
-
-            <div id="experiences">
-                <h2>Experiences & Achievements</h2>
-                <dl>
-                    <dd>2nd Year, 1st Term Dean's Lister</dd>
-                    <dd>NSTP Graduate</dd>
-                    <dd>Tryouts League of Legends Champion</dd>
-                </dl>
-            </div>
-
-            <hr>
-
-            <h2>Message Me</h2>
-            <form onsubmit="return validateForm()">
-
-                <p>
-                    Name:<br>
-                    <input type="text" id="nameField">
-                </p>
-
-                <p>
-                    Email:<br>
-                    <input type="email" id="emailField">
-                </p>
-
-                <p>
-                    Message:<br>
-                    <textarea id="msgBox" maxlength="200"></textarea>
-                </p>
-
-                <p>Characters left: <span id="counter">200</span></p>
-
-                <p>
-                    <input type="submit" value="Send">
-                </p>
-            </form>
-
-            <button id="greetingBtn">Show Greeting</button>
-            <p id="greetingText"></p>
-
-        </td>
-
-    </tr>
-</table>
-
-<hr>
-
-<footer>
-    <center>
-        <strong>WebProg - Web Programming 2025</strong><br>
-        <p id="dateDisplay"></p>
-    </center>
-</footer>
-
-</body>
-</html>
+});
